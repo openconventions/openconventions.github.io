@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Builds the website into dist/. The build fails on a broken link between the pages.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export ASTRO_TELEMETRY_DISABLED=1
+npm ci --no-audit --no-fund
+npm run build

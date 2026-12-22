@@ -1,0 +1,15 @@
+# markdownlint-cli2 configuration shared by all Open Conventions repositories, plus
+# gitignore: the pages in src/content/docs/ are generated from documents that their own repositories check.
+gitignore: true
+config:
+  default: true
+  MD013:
+    line_length: 100
+    tables: false
+    code_blocks: false
+  MD024:
+    siblings_only: true
+  MD033: false
+  # A README starts with the logo, then its title.
+  MD041:
+    allow_preamble: true

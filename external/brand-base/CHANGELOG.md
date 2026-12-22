@@ -1,0 +1,192 @@
+# Changelog
+
+All notable changes to this repository are documented here. The format follows
+[Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.4.0] - 2026-12-22
+
+A safer check of SVG files, fewer false alarms and a quick start that works as written.
+
+### Migration
+
+- Most brands change nothing: vendor the release, run `check`, build again and commit `dist/`. The
+  files change only in the version of brand-base they name.
+- A `parent` with the relation `co-brand` or `independent` inherited nothing: remove `parent`.
+- Update design-system-base to 0.5.0 in the design systems that use the brand before or together with
+  the first release of the brand built with this version; earlier ones refuse it.
+
+### Added
+
+- `docs/quick-start.md` has the entry for `vendir.yml`, the way without vendir and the packages to
+  install without Nix; `brand.py` names them where one is missing. The release ships the page.
+- `init` accepts a folder that holds only `external/`, `vendir.yml`, `vendir.lock.yml` and `.git`,
+  so it follows vendoring without `--force`.
+
+### Changed
+
+- `check` ignores fields of a parent's manifest that it does not know, warns about a parent built
+  with a newer brand-base and refuses only one built with a newer major version. A new field of
+  `manifest.json` is no breaking change any more (`spec/release.md`).
+- An identity file without `$schema` follows `v1`, without a warning.
+- The identity file refuses a `parent.version` that is no version of Semantic Versioning, such as
+  `1.0.0-01`; common 0.5.0 does so everywhere.
+- The specification no longer carries a version of its own; the release has one.
+- This repository follows the handbook of the project, vendored in `external/handbook/`: a
+  declaration in `repository.toml`, the same check gate as the other repositories and Git hooks.
+
+### Removed
+
+- The relations `co-brand` and `independent` of a parent.
+- The warning about two web files for one face. It was wrong, and so was the sentence about it in
+  0.3.0: a browser takes the characters that the last file lacks from an earlier one, so subsets
+  need no `unicodeRange` to work.
+- The search for scripts, actions and attachments in PDF files: it stopped builds because of chance
+  bytes in compressed data and missed what is compressed. `check` does not look for active content in
+  a PDF; export it without any (`spec/release.md`).
+
+### Fixed
+
+- Chance bytes in the compressed streams of a PDF no longer read as a copyright notice.
+
+### Security
+
+- An SVG source could hide a script or an external reference by an SPDX tag in the middle of a word,
+  which the build then removed. The check now also reads what the build writes.
+
+## [0.3.0] - 2026-12-22
+
+Fewer invented numbers, fonts for the web and for office programs, a check of the treatments and a
+release script.
+
+What to do: an existing brand builds without errors. Before its first release built with this version,
+or together with it, update design-system-base in the design systems that use it (up to 0.3.0 it
+refuses such a brand) and brand-base in its sub-brands (0.2.1 refuses a parent without `minWidth`,
+and ignores `web` and `unicodeRange` of inherited fonts). Read the new warnings of `check`, remove a
+`minWidth` that nobody decided, and take the release script instead of an own one.
+
+### Added
+
+- `scripts/release`, written by `init` for a brand in a repository of its own, makes a release with
+  `oc_publish.py` of common: a clean tree, the check gate, the notes from the changelog, a ZIP of
+  `dist/` and the signed tag. Only `--publish` pushes the tag and creates the GitHub release. An
+  existing brand copies the lines from `docs/reference-tool.md` and deletes its own script.
+- `web: false` on a font meant for office programs, such as a static TTF next to a WOFF2: it ships
+  without a rule in `fonts.css`. `unicodeRange` on a file with a subset goes into its rule. `check`
+  warns about two web files for the same face, of which a browser takes only the last.
+- `check` warns about a colour that does not fit the treatment of an artwork, such as a red element
+  in a white logo.
+
+### Changed
+
+- `minWidth` of an asset is optional, and so is `px` in it; without it, the manifest and the preview
+  give none. `init` no longer writes numbers that nobody decided.
+- A page with only a light design sets `data-theme="light"`, and a print style that sets only
+  `color-scheme` still prints the dark roles (`spec/release.md`). HTML templates stay in the
+  repository or in the product (`spec/assets.md`).
+- The README is shorter and starts with the logo, what this repository is, for whom and how to
+  start; its sections follow the order of every repository of the project (decision 0034 of the
+  project handbook). The way without an agent moved to
+  `docs/quick-start.md`.
+- The pages in `docs/` have one emoji in the title and in every second-level heading, each with one
+  meaning. The links of their headings change, for example `#build` to `#-build`; the links in the
+  specification follow.
+- The logo is vendored from the release of `brand` into `external/brand/`, only for the README; it
+  is no part of the release.
+
+### Fixed
+
+- `LICENSES/<licence>.txt` of a release is the general text from the brand's `LICENSES/`, no longer
+  the text of the first font with the notice of its holder, which the audit then asked every
+  consumer to copy. `check` warns where several fonts of one licence have different texts and the
+  general one is missing: put it into `LICENSES/` (`reuse download OFL-1.1`) and build again. A
+  consumer that has the old text replaces it once, as the audit says.
+
+## [0.2.1] - 2026-12-22
+
+Licence texts keep their hash; ships common 0.3.0.
+
+### Fixed
+
+- `init` writes a `.gitattributes` that also keeps the bytes of vendored and built releases and of
+  licence texts (`-text` for `external/**`, `dist/**`, `LICENSES/**` and `OFL*.txt`): the licence
+  text of a font may have CRLF line endings, which Git changed on commit, so the hash in the
+  manifest no longer matched. An existing brand adds these lines, runs `git add --renormalize .`
+  once and builds again.
+
+### Changed
+
+- common 0.3.0: a vendored release whose manifest has no list `executable` verifies with a warning.
+
+## [0.2.0] - 2026-12-21
+
+Less ceremony: logo variants and the contact point are recommended; optional web colours, font
+licence texts and a place for motion.
+
+### Added
+
+- `web.themeColor` and `web.backgroundColor` in the identity file: the colours of the web app
+  manifest as references to palette colours, by default still the light context's `brand` and
+  `background`.
+- `fonts[].licenceText`: the licence text of a font where it differs from `fonts/<licence>.txt`,
+  such as two OFL fonts with their own copyright headers; listed in the release manifest's `fonts`.
+- `check` warns about token groups other than `color.palette`, `color.context` and `color.role`
+  (such as `font`, `space` or `color.status`), which `tokens.json` would otherwise ship unnoticed.
+- The specification describes the naming of font files, an animated logo as a collection of an own
+  kind such as `x-motion` and a product's own animated copy, the habits of a generator of sources
+  (input outside `identity.json`, a `--check` mode in the gate), the attribute `data-theme` for
+  pages that switch the scheme with a class, a public copy of a few files of a private brand without
+  its manifest, a self-contained text of an own licence, near-black ink as treatment `mono`, and a
+  margin inside a logo file as part of its clear space. `docs/reference-tool.md` names the limits of
+  the profile `web-2026` (the Apple touch icon from `maskable`, `icon.svg` outside the web app
+  manifest) that a later profile changes.
+
+### Changed
+
+- Less ceremony (decision 0032 of the project handbook): only the primary logo for light
+  backgrounds is required. The logo and the symbol in colour, black and white are recommended;
+  `check` lists the missing ones in a note, and `deviations` is optional, a deviation for a variant
+  the brand has is a warning instead of an error.
+- `clearSpace` of an asset and `$schema` of the identity file are optional; without `$schema`
+  `check` reads the file as v1 and warns.
+- A logo or web source without `<title>` or `role="img"` is a warning: the build adds the brand's
+  name as the title and `role="img"`. An SVG of a collection without a title is no longer an error
+  and ships without `role="img"`.
+- An own role without a contrast pair is unchecked and a warning instead of an error; a font file in
+  `src/fonts/` that the identity file does not list, and a collection folder without files, are
+  warnings.
+- `spec/release.md` says that a consumer falls back to `usage.onLight` where a brand has no
+  `onDark`.
+- Guidelines are recommended, with whom to ask instead of a required contact; `init` writes the
+  logo and the symbol in colour only.
+
+## [0.1.1] - 2026-12-21
+
+Ships common 0.2.0.
+
+### Changed
+
+- Ships the next release of common: `oc_release.py verify` checks a release vendored in part
+  (`--vendir`), and findings may carry an `aspect`.
+
+## [0.1.0] - 2026-12-20
+
+### Added
+
+- The brand format (`spec/`): identity, naming, colour with print and signage values that are
+  never derived from screen colours, assets and their safe formats, architecture of brands and
+  sub-brands, a guide for designers, and the release of a brand.
+- JSON Schemas v1 for a brand's identity, its release manifest and platform profiles; the
+  platform profile `web-2026`.
+- `tools/brand.py`, the reference tool: `init`, `check` and `build` of a brand release with
+  canonical SVG, rendered PNG and PDF and checked office files; documented in
+  `docs/reference-tool.md`.
+
+[Unreleased]: https://github.com/openconventions/brand-base/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/openconventions/brand-base/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/openconventions/brand-base/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/openconventions/brand-base/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/openconventions/brand-base/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/openconventions/brand-base/releases/tag/v0.1.0

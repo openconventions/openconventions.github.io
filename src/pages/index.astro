@@ -1,0 +1,166 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import OneSource from "../components/OneSource.astro";
+import start from "../generated/start.json";
+
+const parts = [
+  {
+    name: "Handbook",
+    text: `${start.count} rules with reasons, in English and German. You choose packs, set values and add your own rules. Every repository gets a short file for agents and pages for people.`,
+    start: "/handbook/quick-start/",
+    read: "/rules/",
+    readLabel: "Read the rules",
+  },
+  {
+    name: "Brand",
+    text: "Logos, icons and colours from one set of sources: named the same way everywhere, checked for contrast and released with their terms of use.",
+    start: "/brand/quick-start/",
+    read: "/brand/specification/",
+    readLabel: "Read the specification",
+  },
+  {
+    name: "Design system",
+    text: "Colours, type and spacing as tokens with one vocabulary, built for websites, apps and printed documents.",
+    start: "/design-system/quick-start/",
+    read: "/design-system/specification/",
+    readLabel: "Read the specification",
+  },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Open Conventions",
+    description:
+      "Handbooks, brands and design systems as versioned files that people and agents both read. For organisations that work in Git.",
+    template: "splash",
+    head: [{ tag: "title", content: "Open Conventions" }],
+    hero: {},
+    tableOfContents: false,
+    pagefind: false,
+  }}
+>
+  <div class="start not-content">
+    <OneSource />
+
+    <section class="parts" aria-labelledby="parts">
+      <h2 id="parts">Take one part or all three</h2>
+      <dl>
+        {
+          parts.map((part) => (
+            <div>
+              <dt>{part.name}</dt>
+              <dd>
+                <p>{part.text}</p>
+                <p class="links">
+                  <a href={part.start}>
+                    Set it up<span class="sr-only">: {part.name}</span>
+                  </a>
+                  <a href={part.read}>
+                    {part.readLabel}
+                    <span class="sr-only">: {part.name}</span>
+                  </a>
+                </p>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="steps" aria-labelledby="steps">
+      <h2 id="steps">How it works</h2>
+      <ol>
+        <li>Your handbook repository keeps an unchanged copy of a release of the rules.</li>
+        <li>You choose what fits. Whoever departs from a rule writes down why.</li>
+        <li>A tool checks your choices and builds your handbook as a release of your own.</li>
+        <li>Every repository copies that release. An audit shows where each one stands.</li>
+      </ol>
+      <p>
+        Everything is plain text, works offline and is free to use. The formats can still change before version 1.0.
+      </p>
+    </section>
+  </div>
+</StarlightPage>
+
+<style>
+  .start {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 6rem);
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-bottom: 4rem;
+  }
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) 2.4fr;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  dt {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  dd {
+    max-width: 40rem;
+    margin: 0;
+  }
+
+  dd p {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .links a {
+    color: var(--ink);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 3rem;
+    margin: 0;
+    padding: 0 0 0 1.4rem;
+  }
+
+  li::marker {
+    font-weight: 700;
+  }
+
+  .steps p {
+    max-width: 40rem;
+    margin: 2rem 0 0;
+  }
+
+  @media (max-width: 40rem) {
+    dl > div,
+    ol {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

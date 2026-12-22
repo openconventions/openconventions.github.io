@@ -1,0 +1,2 @@
+# The pages in src/content/docs/ are generated; the build checks their links.
+exclude_path = ["(^|/)src/content/docs/"]

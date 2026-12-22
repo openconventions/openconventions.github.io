@@ -1,0 +1,39 @@
+/* Brand colours of Open Conventions, built from tokens.json. Do not edit. */
+
+:root {
+  --oc-palette-porcelain: #f6f7ff;
+  --oc-palette-ultramarine: #253ba4;
+}
+
+:root,
+[data-theme="light"] {
+  --oc-background: #f6f7ff;
+  --oc-text: #253ba4;
+  --oc-brand: #253ba4;
+  --oc-on-brand: #f6f7ff;
+  --oc-brand-text: #253ba4;
+  --oc-focus: #253ba4;
+  --oc-focus-on-brand: #f6f7ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --oc-background: #253ba4;
+    --oc-text: #f6f7ff;
+    --oc-brand: #f6f7ff;
+    --oc-on-brand: #253ba4;
+    --oc-brand-text: #f6f7ff;
+    --oc-focus: #f6f7ff;
+    --oc-focus-on-brand: #253ba4;
+  }
+}
+
+[data-theme="dark"] {
+  --oc-background: #253ba4;
+  --oc-text: #f6f7ff;
+  --oc-brand: #f6f7ff;
+  --oc-on-brand: #253ba4;
+  --oc-brand-text: #f6f7ff;
+  --oc-focus: #f6f7ff;
+  --oc-focus-on-brand: #253ba4;
+}

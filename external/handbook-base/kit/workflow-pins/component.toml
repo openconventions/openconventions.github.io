@@ -1,0 +1,10 @@
+# A check that the audit runs (rule CI-2); pack reference.
+id = "workflow-pins"
+kind = "check"
+pack = "reference"
+description = "Checks workflows: token permissions, concurrency, actions pinned by SHA, job timeouts, checkouts without credentials."
+applies_to = { kind = ["all"], visibility = ["all"] }
+implements = ["CI-2"]
+licence = "CC0-1.0"
+level = "error"
+run = "check.py"

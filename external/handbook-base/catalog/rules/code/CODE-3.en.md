@@ -1,0 +1,35 @@
++++
+id = "CODE-3"
+pack = "software"
+level = "SHOULD"
+core = true
+applies_to = { kind = ["all"], visibility = ["all"] }
+revision = 2
+status = "active"
+title = "Linters, formatters and narrow exceptions"
+short = "Every language has one formatter and a strict linter in the gate; a lint exception is narrow and gives its reason."
++++
+
+## Rule
+
+Give every language in the repository one formatter and one linter, at a strict setting, and run
+them in the check gate (CODE-1). Use the language's strict modes where it has them, such as `strict`
+in TypeScript.
+
+An exception to a lint rule names the one rule it lifts, for the smallest scope that works (a line
+rather than a file, a file rather than the repository), with a short reason right next to it, where
+the tool allows it as part of the suppression itself. A message that the repository's own rule or
+test reports names the way to fix the cause, not only the violation.
+
+## Why
+
+Linters catch whole classes of defects before anyone has to look for them in review. A blanket
+exception also switches off the rules nobody thought of, and an exception without a reason invites
+the next one: agents copy what they find.
+
+## Example
+
+```ts
+// eslint-disable-next-line no-console -- the CLI prints its result to stdout
+console.log(report);
+```

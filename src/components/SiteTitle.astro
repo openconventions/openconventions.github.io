@@ -1,0 +1,46 @@
+---
+// The horizontal logo at its smallest permitted width; where it does not fit, the symbol.
+import dark from "../../external/brand/logo/svg/open-conventions-logo-horizontal-color-on-dark.svg?url";
+import light from "../../external/brand/logo/svg/open-conventions-logo-horizontal-color-on-light.svg?url";
+import symbolDark from "../../external/brand/logo/svg/open-conventions-symbol-color-on-dark.svg?url";
+import symbolLight from "../../external/brand/logo/svg/open-conventions-symbol-color-on-light.svg?url";
+---
+
+<a href="/" class="home" aria-label="Open Conventions home">
+  <img class="wide on-dark" src={dark} alt="" />
+  <img class="wide on-light" src={light} alt="" />
+  <img class="small on-dark" src={symbolDark} alt="" />
+  <img class="small on-light" src={symbolLight} alt="" />
+</a>
+
+<style>
+  .home {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .wide {
+    display: none;
+    width: 264px;
+  }
+
+  .small {
+    width: 40px;
+  }
+
+  :global([data-theme="light"]) .on-dark,
+  :global([data-theme="dark"]) .on-light {
+    display: none !important;
+  }
+
+  @media (min-width: 50rem) {
+    .wide {
+      display: block;
+    }
+
+    .small {
+      display: none;
+    }
+  }
+</style>

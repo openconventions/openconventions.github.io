@@ -1,0 +1,4 @@
+# typos checks English text. Translations are written in other languages, and dist/ and external/
+# only hold releases that are checked where they are built.
+[files]
+extend-exclude = ["*.de.md", "dist/", "external/", ".ds-tools/", ".agents/"]

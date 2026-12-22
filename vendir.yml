@@ -1,0 +1,67 @@
+# Vendored releases: what the website shows. The pages come from them when the site is built.
+apiVersion: vendir.k14s.io/v1alpha1
+kind: Config
+directories:
+  - path: external
+    contents:
+      - path: common
+        lazy: true
+        git:
+          url: https://github.com/openconventions/common.git
+          ref: v0.5.0
+        includePaths:
+          - dist/**/*
+        newRootPath: dist
+      - path: handbook-base
+        lazy: true
+        git:
+          url: https://github.com/openconventions/handbook-base.git
+          ref: v0.7.0
+        includePaths:
+          - dist/**/*
+        newRootPath: dist
+      - path: brand-base
+        lazy: true
+        git:
+          url: https://github.com/openconventions/brand-base.git
+          ref: v0.4.0
+        includePaths:
+          - dist/**/*
+        newRootPath: dist
+      - path: design-system-base
+        lazy: true
+        git:
+          url: https://github.com/openconventions/design-system-base.git
+          ref: v0.5.0
+        includePaths:
+          - dist/**/*
+        newRootPath: dist
+      # Only the files of the brand that the website uses.
+      - path: brand
+        lazy: true
+        git:
+          url: https://github.com/openconventions/brand.git
+          ref: v1.0.2
+        legalPaths: []
+        includePaths:
+          - dist/manifest.json
+          - dist/REUSE.toml
+          - dist/LICENSES/*
+          - dist/tokens/brand.css
+          - dist/favicon/favicon.svg
+          - dist/favicon/favicon.ico
+          - dist/social/open-conventions-og-1200.png
+          - dist/logo/svg/open-conventions-logo-horizontal-color-on-light.svg
+          - dist/logo/svg/open-conventions-logo-horizontal-color-on-dark.svg
+          - dist/logo/svg/open-conventions-symbol-color-on-light.svg
+          - dist/logo/svg/open-conventions-symbol-color-on-dark.svg
+        newRootPath: dist
+      # The handbook this repository follows (AGENTS.md).
+      - path: handbook
+        lazy: true
+        git:
+          url: https://github.com/openconventions/handbook.git
+          ref: v0.2.0
+        includePaths:
+          - dist/**/*
+        newRootPath: dist

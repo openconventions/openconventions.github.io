@@ -1,0 +1,365 @@
+{
+  "name": "openconventions/handbook",
+  "version": "0.2.0",
+  "standard": {
+    "name": "openconventions/handbook-base",
+    "version": "0.7.0"
+  },
+  "executable": [
+    "kit/check-script/check",
+    "kit/git-hooks/commit-msg",
+    "kit/git-hooks/pre-commit",
+    "tools/handbook.py"
+  ],
+  "files": {
+    "LICENSES/Apache-2.0.txt": {
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    },
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "LICENSES/CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    "REUSE.toml": {
+      "sha256": "34f856ed4b31c953716e076aafa2f4e54fe545fa7a852c92e06749b1b4a6e245",
+      "bytes": 1482
+    },
+    "agents/agents.md": {
+      "sha256": "24d789cc26729e47e164734a6f97a02fddccadb6104c85b0b231d9f7c4831698",
+      "bytes": 12782
+    },
+    "agents/brand.md": {
+      "sha256": "65b257b2384a297efd3773bf97a11de0be0eed3b0673fc3e12ef50d669e47dda",
+      "bytes": 1913
+    },
+    "agents/code.md": {
+      "sha256": "8b0f07d051888c3d1ce919f7c746f38994b80efacc64285eea1389b9622ef768",
+      "bytes": 15212
+    },
+    "agents/conventions.md": {
+      "sha256": "b654d550e91013c64f8b970a0162a87f42f6f966d7b52f313da5f4008a2e6471",
+      "bytes": 3091
+    },
+    "agents/dependencies.md": {
+      "sha256": "3a0cc3a9d46e80bf24bd3e4ab22ac85f3eb498bbbb30769e7d7c2f302366e8e7",
+      "bytes": 7351
+    },
+    "agents/documentation.md": {
+      "sha256": "6ecbf4fc48b914eca8a146a22c32d4899769390f716661abd8cde9e45596fb58",
+      "bytes": 11712
+    },
+    "agents/emoji-legend.md": {
+      "sha256": "6fe0c19c52fdcaac892110bb4a66ec9ddb1f0dc48e5a8ee60dde0e277e930dc1",
+      "bytes": 372
+    },
+    "agents/git.md": {
+      "sha256": "d03e6b43cb1a9fefa5f639552f1c2e03b5dcb9d8e30ec20976cc4fb0251f55af",
+      "bytes": 5259
+    },
+    "agents/handbook.md": {
+      "sha256": "d370ce384686ccc2e3aa16a0be1e812cf3f7d6bc4edda727f43e6dae26e0205e",
+      "bytes": 6147
+    },
+    "agents/new-repository-reference.md": {
+      "sha256": "237903904fe6ddbf8c892400895d71c47bcb53b54145b5c3c6cfb2054bb0d359",
+      "bytes": 2335
+    },
+    "agents/new-repository.md": {
+      "sha256": "fca10a0805b2b2e9d62b07e7f196ad4b937c1d59f9daa6adaa5ca6354abac96a",
+      "bytes": 1897
+    },
+    "agents/open-source.md": {
+      "sha256": "3694fe07da31a3eea4e637bae84eea27ccb2421926836ae7338bf5aa10bcdb5e",
+      "bytes": 2598
+    },
+    "agents/releases.md": {
+      "sha256": "0695eb1eca0944beab1560f6462df30af6a06a9ee193daffc05773c6b869d0aa",
+      "bytes": 9828
+    },
+    "agents/repositories.md": {
+      "sha256": "7aea3671f33c7629538d7134fdc431f6d102f0fabe8fbfb65f092c81eb26484e",
+      "bytes": 4368
+    },
+    "agents/security.md": {
+      "sha256": "dcdb25f9670bb3307d9b49b427c28d3250b63520877ef23c89759916213e2a39",
+      "bytes": 7648
+    },
+    "agents/working.md": {
+      "sha256": "72098fd68c0ab3d24a97541195e5bf104276b193b1fe9a5cd387569571297e75",
+      "bytes": 3592
+    },
+    "docs/agents.md": {
+      "sha256": "6e8a4a7319282a6fec604d204cb37596d911d36ccbe00b5767cba057fa608919",
+      "bytes": 15142
+    },
+    "docs/brand.md": {
+      "sha256": "975d211562436a4ecef5be957169bb5a10d4f55f5361892320145d5b58b56151",
+      "bytes": 2111
+    },
+    "docs/code.md": {
+      "sha256": "92bfc311ef0fae1a82746ba26113ea71b196356bb6adf09ff8f4167b6bd5e81d",
+      "bytes": 17952
+    },
+    "docs/conventions.md": {
+      "sha256": "d611bddb170918ce22e1ddd73b7557ee656243b35f8db27780bc31e4c199c27e",
+      "bytes": 3728
+    },
+    "docs/dependencies.md": {
+      "sha256": "29f91c3589965fd60af892a0288d1d3cf665d143f9d98e2c1b71983e67731cdc",
+      "bytes": 8516
+    },
+    "docs/deviations.md": {
+      "sha256": "24c12d123f5b138e52c54713abd852887f28e64c468138d51afbf2a9e1c34073",
+      "bytes": 1105
+    },
+    "docs/documentation.md": {
+      "sha256": "9d36e0f3e5e19d7272c77129c08118684afd808a8ef239fce228b88c8f510f89",
+      "bytes": 13794
+    },
+    "docs/emoji-legend.md": {
+      "sha256": "473cc9d66831f3a0e34fad3e858c3dd8a1875db3ebb13030152329c78742711d",
+      "bytes": 380
+    },
+    "docs/git.md": {
+      "sha256": "1ad35552cb385cd85b6c32b18fa4247ef4a168d93897b5a0c27a9cf40c4ef27a",
+      "bytes": 6042
+    },
+    "docs/handbook.md": {
+      "sha256": "585783d4b5f7c698662c36fde17eaa30025b2b26c1b6a3862f1bc4d6d61cf5c3",
+      "bytes": 1721
+    },
+    "docs/new-repository-reference.md": {
+      "sha256": "69d53c93286347ec9e5d11069c5749beb288ff98b1bd6e1cd3e7ae5254fb7fae",
+      "bytes": 2340
+    },
+    "docs/new-repository.md": {
+      "sha256": "860f1379a525f9d53939e71c16ec4a1e11e7ebad9a73c2fe19c5ea0d9bb11f8d",
+      "bytes": 1902
+    },
+    "docs/open-source.md": {
+      "sha256": "b3fbd9cd9ef9dd7e15603a2f386ed04f5c02537471ed6a2283f9cc3de7d06418",
+      "bytes": 3149
+    },
+    "docs/releases.md": {
+      "sha256": "3a97ceb6991a1c606c9b217ca85f58612ad79679c2dfcd118ff94b6cb3637a51",
+      "bytes": 11392
+    },
+    "docs/repositories.md": {
+      "sha256": "173609726f40f61e66aef21c8f596d94fa9b23fcea297a6ac6ad6a62ed45da0f",
+      "bytes": 5301
+    },
+    "docs/security.md": {
+      "sha256": "fd9db6398a9756e9ef8158e04be6060adf5d56c99ca74070ce5c83b902d789c3",
+      "bytes": 8837
+    },
+    "docs/working.md": {
+      "sha256": "0b1bfc005db0d59d8b7aafa4ecb95aaa94a9b2b0ec1bfa58ae0ff75640dac1d0",
+      "bytes": 4279
+    },
+    "kit/agents-entry/check.py": {
+      "sha256": "bd7ad38c006f334c27ffd5140a4c309a38ff08e4899906f1bd8be32b82eafeca",
+      "bytes": 2859
+    },
+    "kit/check-script/check": {
+      "sha256": "5c5d103c77e1272fa8aa0ab2f6f92eb768ffefc610960f8552b9b49b8ff8f5a8",
+      "bytes": 1008
+    },
+    "kit/check-workflow/check.yml": {
+      "sha256": "ec51b2242f018bbca7494f2c68b636659940ae4edb87438f72966da2388caa2b",
+      "bytes": 842
+    },
+    "kit/claude-md/claude-md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "bytes": 11
+    },
+    "kit/claude-settings/settings.json": {
+      "sha256": "26a6951f818d6805d0a4c67c01c8964820d6ae4b339b3c08181300f2b0211501",
+      "bytes": 1550
+    },
+    "kit/deny-rules/check.py": {
+      "sha256": "3ece58803db4b2492382fc498bd1566e1fe53721e4d8ac4849fa375a79a045d4",
+      "bytes": 9067
+    },
+    "kit/editorconfig/editorconfig": {
+      "sha256": "ca656747b306c5b67aefd00527048d197435db9d98c4ab56172aee25776d587c",
+      "bytes": 647
+    },
+    "kit/envrc/envrc": {
+      "sha256": "1d26c74fd25a4c3dbb09e029fc609588da499fd4af2a41c88f6316c7f8c54cf1",
+      "bytes": 10
+    },
+    "kit/external-releases/check.py": {
+      "sha256": "b10f37c843f05803590e551ebd9fb490391557ef658d51e23867d9b0bd7c03d3",
+      "bytes": 8345
+    },
+    "kit/git-hooks/commit-msg": {
+      "sha256": "dd6a77f9d07a978cce5299884f92a03f1d8054990a95576e51ef64df74cd5f52",
+      "bytes": 996
+    },
+    "kit/git-hooks/pre-commit": {
+      "sha256": "e950d29adea6d7971bd4a0a781ae3f4bb8a94efb7f6b4be9ac79d72690fad151",
+      "bytes": 417
+    },
+    "kit/gitignore/gitignore": {
+      "sha256": "8e798f62182449a8c12f5655f110c62492c9a8898d926044cca0d731105da2e5",
+      "bytes": 271
+    },
+    "kit/hooks-path/check.py": {
+      "sha256": "b3aa40224ca993223b28cb2958429ee590b2254ac4e9d9a9f361847ba8e4ba3a",
+      "bytes": 5532
+    },
+    "kit/nix-flake/flake.nix": {
+      "sha256": "bf6826da8368b09948bb9499ddaf799f3e8a503622c56ec8f51fe8b71f0cd86a",
+      "bytes": 2226
+    },
+    "kit/no-secret-files/check.py": {
+      "sha256": "f5d05f8a7a8a0595639e59becbadf1247519557782cf0baabb5e30503a6cd5d9",
+      "bytes": 7292
+    },
+    "kit/review-deviations/SKILL.md": {
+      "sha256": "8c7a76469f461c9ea029bb7906e38c353afa6899d7e01e0838a1c2d9a773bec2",
+      "bytes": 1341
+    },
+    "kit/update-gate/check.py": {
+      "sha256": "feeb46bc3054ac6e7681ff27d9c26680568b6c8900cdffb83da1ffe3c6867a40",
+      "bytes": 14926
+    },
+    "kit/workflow-pins/check.py": {
+      "sha256": "daaf61ba8cbf54b86504cbaee59c7d43e4f3227be5cfa801dcb8c3364fa5cddd",
+      "bytes": 8364
+    },
+    "kit.json": {
+      "sha256": "5fb5c0d5dd285713b673320dd4cde200efb6c3484ee6e66c200df042a00a060b",
+      "bytes": 12868
+    },
+    "locales/en.toml": {
+      "sha256": "b175eb29595c85377ab2bd62fe3ee60daf6e5bd5c6f08b66e29cab6c06e4a39b",
+      "bytes": 25207
+    },
+    "rules.json": {
+      "sha256": "bfffc98c3e16d9243a07fbf7b6d31deff019631a3d0ed0401d5e518b67114813",
+      "bytes": 62230
+    },
+    "schemas/common/v1/findings.schema.json": {
+      "sha256": "3cff79b47fba8d24a3b2d8433b43dbd4d5420be5b55b35d470e333464a05e330",
+      "bytes": 3654
+    },
+    "schemas/common/v1/manifest.schema.json": {
+      "sha256": "a3e49ff4e9e59c45f1df31a3202f91a9a15873ee8b0836ee5d8fc8945e45296f",
+      "bytes": 2483
+    },
+    "schemas/v1/amendment.schema.json": {
+      "sha256": "e6ccd4a0f59617fb4769f5e4e96af942471c30e153e4b3aa3b70849da761affd",
+      "bytes": 1212
+    },
+    "schemas/v1/component.schema.json": {
+      "sha256": "598f16cbf05185390d6016a3403ac1a213cc890c277250612459ab5ddfc06304",
+      "bytes": 10191
+    },
+    "schemas/v1/exceptions.schema.json": {
+      "sha256": "5bd0a0dd07c8d294a988d248e0bac7ba09a7877bc44572e00db73f9150f8b5f2",
+      "bytes": 3720
+    },
+    "schemas/v1/handbook.schema.json": {
+      "sha256": "0cb68a39acc58a03adf598730e97ab67ae45fd5d6cf07c30bee79b60dc66c5b1",
+      "bytes": 8737
+    },
+    "schemas/v1/kit.schema.json": {
+      "sha256": "d8f7563512806e30c0c4c94a1d13654228d6cb5a083442c3cee69965edc23fc8",
+      "bytes": 4737
+    },
+    "schemas/v1/repository.schema.json": {
+      "sha256": "952202f2b2f662d3148c10df9bbe146aa1cb50cfb76f3d6de07457a9be5e76fd",
+      "bytes": 3774
+    },
+    "schemas/v1/rule.schema.json": {
+      "sha256": "db61dd45e4b9ad378d75103792e5e00853b64842fa6aa5649ef9ade7bffaf5b8",
+      "bytes": 4208
+    },
+    "tools/handbook.py": {
+      "sha256": "a3c4da3ee7470d3d01d6e538db428dbc7c89cff54886d2516bf51928158214b6",
+      "bytes": 3827
+    },
+    "tools/handbook_tool/__init__.py": {
+      "sha256": "c3671fa4245482e535021eaf31b263b01a205cef9c8ef02e7fdcaa6c15e05d01",
+      "bytes": 1514
+    },
+    "tools/handbook_tool/apply.py": {
+      "sha256": "7e79747eedd9c14e45594feecb66ac919d72072fd35a057da32022566485cbc5",
+      "bytes": 14725
+    },
+    "tools/handbook_tool/audit.py": {
+      "sha256": "80fcfa3ee9f972fddd83cd8769e55cde6855ec0baea21330ea80cca6415425ed",
+      "bytes": 30055
+    },
+    "tools/handbook_tool/base.py": {
+      "sha256": "3c4282065052ff9d70ba8fa95838e71f7991e8c19f2d533fbd191a68c88926ff",
+      "bytes": 9321
+    },
+    "tools/handbook_tool/build.py": {
+      "sha256": "714e8c11ea6a35fdbaa4c7c5099954466872e7d0bc828bf0d791c338fd0981e5",
+      "bytes": 24407
+    },
+    "tools/handbook_tool/check.py": {
+      "sha256": "70223c81ca6e5e103205a12085a2ede8610387b0db65201652e29cfa3367f52c",
+      "bytes": 55742
+    },
+    "tools/handbook_tool/cli.py": {
+      "sha256": "5dc13a8969eb6e66d52f7f35c3aead5d449cbc298b33b2270ce4054e054c5b8e",
+      "bytes": 14389
+    },
+    "tools/handbook_tool/files.py": {
+      "sha256": "fe5e49e6b323ae37146143b893b86594284e8dcc9a06c46d6fee0abd5ee2c945",
+      "bytes": 7914
+    },
+    "tools/handbook_tool/init.py": {
+      "sha256": "e544058b4592b9a9a12ede8646af47dda522a5043f4250b65d243a033f726f9f",
+      "bytes": 34282
+    },
+    "tools/handbook_tool/labels.py": {
+      "sha256": "5a685e0af32025d35bffc581659899dc4e7f8884feec64474a60cf51969544cd",
+      "bytes": 3663
+    },
+    "tools/handbook_tool/model.py": {
+      "sha256": "eef1304d5fca2837c16a57a15daffc1edde6b06dbd73f833f17d9e88ed479c27",
+      "bytes": 2780
+    },
+    "tools/handbook_tool/profile.py": {
+      "sha256": "187eb1fcadabab235151dc2a684a10780955089622e9d66d735d09a1d1b879c0",
+      "bytes": 52435
+    },
+    "tools/handbook_tool/report.py": {
+      "sha256": "68a8813e5206a9f0e6ad8a1f15c01219a7207b73e43df618491b8df5a5f64d95",
+      "bytes": 5337
+    },
+    "tools/handbook_tool/repository.py": {
+      "sha256": "1fe6e997f282c403a51fd61f5e0ad642f19954b34603c6818bbb7b10939b569c",
+      "bytes": 19521
+    },
+    "tools/handbook_tool/runner.py": {
+      "sha256": "703bfef705fd12e49921d65bef9cd15945203d5d8dbbc283643d99c4662b73c1",
+      "bytes": 16372
+    },
+    "tools/handbook_tool/text.py": {
+      "sha256": "477351b2d3e4a2f936065b48d85535c2a2ab23fb3852d8ad8ba5061cf9b34898",
+      "bytes": 5819
+    },
+    "tools/handbook_tool/update.py": {
+      "sha256": "a6b99343dc2a22c88935fee4d851de4cb805f2cea1f05157e316ecd19052e7af",
+      "bytes": 15912
+    },
+    "tools/oc_release.py": {
+      "sha256": "45aa0e5836e467c7119e2d2ceb2852585c87329dd34d3a1a1e4fe9c651ddb469",
+      "bytes": 22381
+    },
+    "tools/oc_tools.py": {
+      "sha256": "7eb76a1d3e58bc0d8f600b30a4558c5f09a65587285fdba4d5e92f0b0c90c2a2",
+      "bytes": 12875
+    }
+  },
+  "language": "en"
+}

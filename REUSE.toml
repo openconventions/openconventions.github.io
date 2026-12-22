@@ -1,0 +1,38 @@
+# dist/ is generated and not in Git.
+version = 1
+
+[[annotations]]
+path = ["**/*.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Open Conventions contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+  "external/**",
+  "vendir.yml",
+  "vendir.lock.yml",
+  "scripts/**",
+  "src/**",
+  "package.json",
+  "package-lock.json",
+  "astro.config.mjs",
+  "tsconfig.json",
+  "flake.nix",
+  "flake.lock",
+  ".editorconfig",
+  ".gitattributes",
+  ".gitignore",
+  ".envrc",
+  ".markdownlint-cli2.yaml",
+  "lychee.toml",
+  ".editorconfig-checker.json",
+  ".typos.toml",
+  "repository.toml",
+  ".github/**",
+  ".claude/**",
+  "REUSE.toml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Open Conventions contributors"
+SPDX-License-Identifier = "Apache-2.0"

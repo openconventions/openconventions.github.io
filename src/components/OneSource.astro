@@ -1,0 +1,193 @@
+---
+// One rule of the catalogue as people and as agents read it. The branch is the fork of the logo's
+// leaf: one stem, the ring O for people, the open ring C for agents.
+import start from "../generated/start.json";
+---
+
+<div class="one-source">
+  <div class="source">
+    <label for="rule">One text for the rule</label>
+    <select id="rule">
+      {start.rules.map((rule) => <option value={rule.id}>{rule.title}</option>)}
+    </select>
+  </div>
+
+  <svg class="fork" viewBox="0 0 800 132" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M400 0 C400 66 360 66 300 66 C230 66 200 76 200 132" vector-effect="non-scaling-stroke"></path>
+    <path d="M400 0 C400 66 440 66 500 66 C570 66 600 76 600 132" vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  {
+    start.rules.map((rule, index) => (
+      <div class="readings" data-rule={rule.id} hidden={index > 0}>
+        <section class="people">
+          <h2>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="14" />
+            </svg>
+            For people
+          </h2>
+          <h3>{rule.title}</h3>
+          <Fragment set:html={rule.people.rule} />
+          <p class="why">Why</p>
+          <Fragment set:html={rule.people.why} />
+        </section>
+        <section class="agents">
+          <h2>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M32.1 12.4 A14 14 0 1 0 32.1 27.6" />
+            </svg>
+            For agents
+          </h2>
+          <pre tabindex="0"><code>{rule.agents}</code></pre>
+          <p>
+            One line, loaded in every session. The full text is in the file the agent opens before it does that
+            kind of work.
+          </p>
+        </section>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>("#rule");
+  const show = () =>
+    document
+      .querySelectorAll<HTMLElement>("[data-rule]")
+      .forEach((reading) => (reading.hidden = reading.dataset.rule !== select?.value));
+  select?.addEventListener("change", show);
+  show();
+</script>
+
+<style>
+  .source {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  select {
+    width: min(100%, 30rem);
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.5rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .fork {
+    display: block;
+    width: 100%;
+    height: 6.5rem;
+    margin-bottom: -0.5rem;
+    fill: none;
+    stroke: var(--ink);
+  }
+
+  .fork path {
+    stroke-width: 9px;
+  }
+
+  .readings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .readings[hidden] {
+    display: none;
+  }
+
+  h2 {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+
+  section {
+    padding-inline: 1.5rem;
+  }
+
+  h2 svg {
+    width: 3.25rem;
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 6.5;
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  section :global(p) {
+    margin: 0 0 0.9rem;
+  }
+
+  .why {
+    margin-bottom: 0.1rem;
+    font-weight: 700;
+  }
+
+  section :global(code) {
+    padding: 0.1em 0.3em;
+    border-radius: 0.25rem;
+    background: var(--wash-2);
+    font-size: 0.9em;
+  }
+
+  pre {
+    margin: 0 0 0.9rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    white-space: pre-wrap;
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+    font-family: var(--__sl-font-mono);
+  }
+
+  @media (max-width: 50rem) {
+    .fork {
+      display: none;
+    }
+
+    .source {
+      justify-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .readings {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    section {
+      padding-inline: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      margin: 0 0 0.75rem;
+    }
+
+    h2 svg {
+      width: 2rem;
+    }
+  }
+</style>

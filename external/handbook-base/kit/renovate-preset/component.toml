@@ -1,0 +1,29 @@
+# The update service's rules as a Renovate preset (rules DEP-1, DEP-2). It ships only in the
+# handbook release, and Renovate fetches it from there: every repository's renovate.json extends it
+# at the tag of that release (the component renovate-config), so the rules change only with a new
+# handbook release. Deselect renovate-config together with it.
+id = "renovate-preset"
+kind = "config"
+pack = "reference"
+description = "A Renovate preset in the handbook release: routine updates grouped on a schedule and merged after green checks, majors and own releases by hand."
+applies_to = { kind = ["all"], visibility = ["all"] }
+implements = ["DEP-1", "DEP-2", "GIT-3"]
+licence = "CC0-1.0"
+delivery = "fetched"
+templated = ["default.json"]
+
+[options.update_timezone]
+description = "The time zone of the update service's schedule, an IANA name such as Europe/Berlin."
+default = "Etc/UTC"
+
+[options.rebase_when]
+description = "When the update service rebases its branches (Renovate's rebaseWhen); conflicted saves CI runs for ci_runs = \"releases-and-updates\", at the price of checking against an older main branch."
+default = "auto"
+enum = ["auto", "conflicted", "behind-base-branch", "never"]
+
+[options.manual_runtimes]
+description = "Package names of runtimes whose majors move by hand in one pull request (DEP-2), such as [\"node\", \"@types/node\", \"docker.io/library/node\"]; the service then proposes no majors of them."
+default = []
+
+[[targets]]
+source = "default.json"

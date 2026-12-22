@@ -1,0 +1,65 @@
+---
+// The head of the start page, in the place of Starlight's hero.
+---
+
+<header class="hero not-content">
+  <h1>The rules of your organisation, readable for people and for agents</h1>
+  <p>
+    Write a rule once. People get it with its reason, AI agents get it in one line, and every repository keeps a
+    checked copy. For a company, a club, a school or a research group that works in Git.
+  </p>
+  <p class="actions">
+    <a class="primary" href="/handbook/quick-start/">Set up your handbook</a>
+    <a href="/rules/">Read the rules</a>
+  </p>
+</header>
+
+<style>
+  .hero {
+    padding-block: clamp(1rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
+  }
+
+  h1 {
+    max-width: 17ch;
+    margin: 0;
+    font-size: clamp(2.4rem, 6.4vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    max-width: 38rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .actions a {
+    padding: 0.7rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 99rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .actions a.primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .actions a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+</style>

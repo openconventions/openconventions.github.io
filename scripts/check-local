@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The checks of this repository, run by scripts/check: every vendored release matches its manifest,
+# and the website builds.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+for release in common handbook-base brand-base design-system-base brand; do
+  python3 external/handbook/tools/oc_release.py verify --vendir vendir.yml "external/$release"
+done
+scripts/build
