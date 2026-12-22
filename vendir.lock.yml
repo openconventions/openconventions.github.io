@@ -9,12 +9,12 @@ directories:
       tags:
       - v0.5.0
     path: common
-  - configDigest: 12feddcb1b1841f94473258d3e8c358bfae045319f1fdd5f0e4760cacbbb1451
+  - configDigest: 87406e7992011909033f43e132eae0d4f0b39f211f24c92d3363a5426e31f64c
     git:
-      commitTitle: 'feat!: release 0.7.0, the last changes before publication (#2)...'
-      sha: 19479c9f00fdd810cee7a9232a4a91a46f76857d
+      commitTitle: 'fix: release 0.7.2, never stays never (#6)...'
+      sha: 433e8dfd58352a806d09a6ed5e4b3cee404a5a06
       tags:
-      - v0.7.0
+      - v0.7.2
     path: handbook-base
   - configDigest: 69ee5b615a486d452572c5676c4a67d25bfe2f782ec6a06393ea4819c14bbc1a
     git:
