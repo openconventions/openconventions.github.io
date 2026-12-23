@@ -1,34 +1,34 @@
 apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
-  - configDigest: dd0f032834a0ddcb9cc8df6612113c578fe16bef0fe276765b76ef0356144747
+  - configDigest: 4fb98d30c8b1d9d9eec20387341e4487c6d7017140ee08b3d927228747b920d2
     git:
-      commitTitle: 'feat: release 0.5.0, one name for the same thing in every base
-        (#2)...'
-      sha: a7296c234095fecc0551bd905928018edc3edef7
+      commitTitle: 'fix: refuse a release that is not completely in Git (#6)...'
+      sha: a140faf4271dd5af4dc8de1a57b0c746c1ce7411
       tags:
-      - v0.5.0
+      - v0.5.1
     path: common
-  - configDigest: 0ea406a8ee1093d81699534e8b3e86c468d3aaa432ac49cce1687cbfebc3a710
+  - configDigest: 9ee38e36c025fe2708244d734a72c0bede3c92b5158e78a7dee2eddc3570dbda
     git:
-      commitTitle: 'feat: release 0.8.0, what the project can stand behind (#7)...'
-      sha: 6b472a04cafb9ad7500032c2d2087729bf8dabe7
+      commitTitle: 'feat!: act on the trial adoptions and reviews before the publication
+        (#9)...'
+      sha: a3e41d76031bc9273da19f67e8b00e8b99f36a12
       tags:
-      - v0.8.0
+      - v0.9.0
     path: handbook-base
-  - configDigest: 8f17972a0f5db93c915384d32aa397b33f447a02f93e79622ca413243298cea2
+  - configDigest: 6ff82193b56210425843f89afce85b59658609d68a271aad9a594d9e3a4bed5a
     git:
-      commitTitle: 'docs: reproducible builds are a recommendation (#5)...'
-      sha: d4c3aa5dd05338d8f3059161e0a0dc006b8fdec4
+      commitTitle: 'fix: refuse licence texts that link out of the brand (#7)...'
+      sha: 1312bf9a09b6e36261349ca51cb8373074a47a9e
       tags:
-      - v0.5.0
+      - v0.5.1
     path: brand-base
-  - configDigest: e7a874fc6ae9369dddd041d36c20cfcd933eb79534067faeccfc2cf7fee4e1a5
+  - configDigest: 600fa9171a0068fd9d127217fe508706618f783a11d5cb51b3448c443b868731
     git:
-      commitTitle: 'docs: reproducible builds are a recommendation (#5)...'
-      sha: fdecc7d8472071057e6b089fdb1339ef0abd3004
+      commitTitle: 'fix: run no Terrazzo that came with a commit (#7)...'
+      sha: cadd47c73070ac0a4266521859650ed358699670
       tags:
-      - v0.6.0
+      - v0.6.1
     path: design-system-base
   - configDigest: f1834d38641575741b950193092eacf76e346a7cc4abdf9bfe541038c6e25013
     git:
@@ -37,12 +37,12 @@ directories:
       tags:
       - v1.0.2
     path: brand
-  - configDigest: 7af491a5abcf5b69ec85fb8ecc43da0164a181fdd29532541f38854e9c7dc5a9
+  - configDigest: d303781d47b014c93d9e664a73cd2e589704763778d56f57934711ad78373194
     git:
-      commitTitle: 'feat: release 0.3.0, what the project can stand behind (#6)...'
-      sha: 17e7aa58880f7a908f80e17fb333ace3207fa014
+      commitTitle: 'feat: trial runs before the publication (#7)...'
+      sha: 147d635ae02de7a7b3c54f5601dae49727997325
       tags:
-      - v0.3.0
+      - v0.4.0
     path: handbook
   path: external
 kind: LockConfig
