@@ -1,34 +1,36 @@
 apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
-  - configDigest: 4fb98d30c8b1d9d9eec20387341e4487c6d7017140ee08b3d927228747b920d2
+  - configDigest: 45bb9b7f16f4d1af586a27063c9a66b8f0464eb277191c77a92ec4d907d58012
     git:
-      commitTitle: 'fix: refuse a release that is not completely in Git (#6)...'
-      sha: a140faf4271dd5af4dc8de1a57b0c746c1ce7411
+      commitTitle: 'fix: release what the commit holds, and verify it the same on
+        every system (#12)...'
+      sha: df5dc0b1ea52e0c1b149b54a250c4b529d51e666
       tags:
-      - v0.5.1
+      - v0.6.0
     path: common
-  - configDigest: 9ee38e36c025fe2708244d734a72c0bede3c92b5158e78a7dee2eddc3570dbda
+  - configDigest: ee114e636c9e07b35780d3bf3d365fe52722e8a462c2cd2653be3e6fd0517acc
     git:
-      commitTitle: 'feat!: act on the trial adoptions and reviews before the publication
-        (#9)...'
-      sha: a3e41d76031bc9273da19f67e8b00e8b99f36a12
+      commitTitle: 'fix: close gaps in the checks of the kit and in automatic merging
+        (#16)...'
+      sha: a2624949642dcf74831218cbd284b1ed5e27150d
       tags:
-      - v0.9.0
+      - v0.10.0
     path: handbook-base
-  - configDigest: 6ff82193b56210425843f89afce85b59658609d68a271aad9a594d9e3a4bed5a
+  - configDigest: b75e194a5d2698378cc89b190d7734293f87600f7a66a35ac12706ace52e5026
     git:
-      commitTitle: 'fix: refuse licence texts that link out of the brand (#7)...'
-      sha: 1312bf9a09b6e36261349ca51cb8373074a47a9e
+      commitTitle: 'fix: keep the rights of an artwork and take no source through
+        a link (#12)...'
+      sha: c579d57447ba638b3a2df1a28b9b9dc6b8050180
       tags:
-      - v0.5.1
+      - v0.6.0
     path: brand-base
-  - configDigest: 600fa9171a0068fd9d127217fe508706618f783a11d5cb51b3448c443b868731
+  - configDigest: 5947b12e54765ba804b6bedb0eb9a92aec8129a8d836a39d7f7a0466c21d36ff
     git:
-      commitTitle: 'fix: run no Terrazzo that came with a commit (#7)...'
-      sha: cadd47c73070ac0a4266521859650ed358699670
+      commitTitle: 'fix: check what the CSS ships and stay inside the repository (#15)...'
+      sha: 2369577a3141d1f3f8498eb5f347ccfc113f1f17
       tags:
-      - v0.6.1
+      - v0.7.0
     path: design-system-base
   - configDigest: f1834d38641575741b950193092eacf76e346a7cc4abdf9bfe541038c6e25013
     git:
@@ -37,12 +39,12 @@ directories:
       tags:
       - v1.0.2
     path: brand
-  - configDigest: d303781d47b014c93d9e664a73cd2e589704763778d56f57934711ad78373194
+  - configDigest: 2eef6bd5095ccc8caac224177a3dbc20139f262b7993465388041499f4fe60d5
     git:
-      commitTitle: 'feat: trial runs before the publication (#7)...'
-      sha: 147d635ae02de7a7b3c54f5601dae49727997325
+      commitTitle: 'feat: catch up with being public (#14)...'
+      sha: 28d31ca73986ef9ec249fac49a2079a800168ad8
       tags:
-      - v0.4.0
+      - v0.5.0
     path: handbook
   path: external
 kind: LockConfig
