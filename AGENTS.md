@@ -22,10 +22,14 @@ Tools come from the Nix dev shell (`nix develop` or direnv).
 ## Hard rules
 
 - Texts come from the releases in `external/`. Correct a mistake in the repository it comes from,
-  never here. Only the start page (`src/components/`) has words of its own.
+  never here. Only the start page and the footer (`src/pages/`, `src/components/`) have words of
+  their own.
 - `public/`, `src/content/docs/`, `src/generated/` and `dist/` are generated and not in Git. Change
   `scripts/content.mjs` instead.
-- A schema stays reachable at the address its `$id` names, also after a new major version.
+- A schema stays reachable at the address its `$id` names, also after a new major version:
+  `scripts/schema-addresses.txt` lists every published address, and the build stops when one is
+  missing.
+- The address of a rule is its ID, such as `/rules/security/#sec-1`.
 - Colours, fonts and logos come from the release of `brand`. No page loads anything from another
   server.
 - Look at a visual change in a browser: light and dark, wide and narrow.

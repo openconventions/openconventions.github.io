@@ -1,0 +1,13 @@
+/brand-base/schemas/v1/identity.schema.json
+/brand-base/schemas/v1/manifest.schema.json
+/brand-base/schemas/v1/profile.schema.json
+/common/schemas/v1/findings.schema.json
+/common/schemas/v1/manifest.schema.json
+/design-system-base/schemas/v1/config.schema.json
+/handbook-base/schemas/v1/amendment.schema.json
+/handbook-base/schemas/v1/component.schema.json
+/handbook-base/schemas/v1/exceptions.schema.json
+/handbook-base/schemas/v1/handbook.schema.json
+/handbook-base/schemas/v1/kit.schema.json
+/handbook-base/schemas/v1/repository.schema.json
+/handbook-base/schemas/v1/rule.schema.json

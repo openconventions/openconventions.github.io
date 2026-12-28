@@ -1,8 +1,8 @@
-# Builds the website and publishes it with GitHub Pages: after every change of main, and on demand.
-# GitHub offers Pages only for public repositories (free plan), so nothing runs before that.
+# Checks and builds the website and publishes it with GitHub Pages. It runs only by hand until the website
+# says who provides it (issue 5) and Pages is on in the settings; then add `push: { branches: [main] }`.
 name: pages
 
-on: { push: { branches: [main] }, workflow_dispatch: {} }
+on: { workflow_dispatch: {} }
 
 permissions:
   contents: read
@@ -13,15 +13,15 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
-      - run: nix develop --command scripts/build
+      # The whole gate, which also builds dist/: only what is checked goes online.
+      - run: nix develop --command scripts/check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

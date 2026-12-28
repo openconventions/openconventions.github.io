@@ -9,9 +9,18 @@ if (!existsSync(file)) throw new Error("The pages are missing: run npm run conte
 const pages = JSON.parse(readFileSync(file, "utf8"));
 const site = "https://openconventions.github.io";
 
+/** The address of a rule is its ID (#sec-1), so it stays when the title changes. */
+const ruleIds = () => (tree) => {
+  for (const node of tree.children) {
+    const id = node.tagName === "h2" && node.children[0]?.value?.match(/^([A-Z]{2,6}-[1-9]\d*) /)?.[1];
+    if (id) node.properties.id = id.toLowerCase();
+  }
+};
+
 export default defineConfig({
   site,
   trailingSlash: "always",
+  markdown: { rehypePlugins: [ruleIds] },
   integrations: [
     starlight({
       title: "Open Conventions",
@@ -24,7 +33,11 @@ export default defineConfig({
       ],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/openconventions" }],
       customCss: ["./src/styles/site.css"],
-      components: { Hero: "./src/components/Hero.astro", SiteTitle: "./src/components/SiteTitle.astro" },
+      components: {
+        Footer: "./src/components/Footer.astro",
+        Hero: "./src/components/Hero.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+      },
       expressiveCode: {
         themes: [dark, light],
         useStarlightUiThemeColors: true,
