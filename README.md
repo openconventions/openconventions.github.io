@@ -9,8 +9,9 @@
 
 # openconventions.github.io
 
-**The documentation website of Open Conventions.**<br>
-For people who look after the website. To read it, go to [openconventions.github.io][website].
+**The documentation website of Open Conventions.**<br> For people who look after the website. It is
+not online yet ([what is missing][legal]); until then, read the [documentation of
+handbook-base][docs].
 
 [Quick start](#-quick-start) ·
 [How it works](#-how-it-works) ·
@@ -41,8 +42,8 @@ The website has no text of its own except the start page. `scripts/content.mjs` 
 rules and schemas from the releases in `external/` and writes the pages from them. So a mistake in a
 text is corrected in the repository it comes from.
 
-To show a new release, raise its tag in `vendir.yml`, run `vendir sync` and `scripts/check`. After a
-merge, GitHub builds the website and publishes it.
+To show a new release, raise its tag in `vendir.yml`, run `vendir sync` and `scripts/check`. The
+workflow `pages` checks, builds and publishes the website; until it is online, only by hand.
 
 ## 🤝 Contribute
 
@@ -54,6 +55,7 @@ how. Agents read [AGENTS.md](AGENTS.md) first.
 The code is under [Apache-2.0](LICENSES/Apache-2.0.txt), texts are under
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The logo has [its own terms][brand].
 
-[website]: https://openconventions.github.io
+[legal]: https://github.com/openconventions/openconventions.github.io/issues/5
+[docs]: https://github.com/openconventions/handbook-base#-documentation
 [open-conventions]: https://github.com/openconventions
 [brand]: https://github.com/openconventions/brand/blob/main/RIGHTS.md

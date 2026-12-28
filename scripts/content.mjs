@@ -60,6 +60,8 @@ const SOURCES = {
     ["docs/reference-tool.md", "common/tool", "Release tools"],
   ],
 };
+// Documents of a release that the website leaves out on purpose; another one that is not listed stops the build.
+const LEFT_OUT = new Set([]);
 const RELEASES = Object.keys(SOURCES);
 const EMOJI = /^(\p{Extended_Pictographic}\uFE0F?\s+)+/u;
 
@@ -74,9 +76,15 @@ const pages = new Map(
 /** The anchor of a heading that starts with an emoji on GitHub and without it here. */
 const withoutEmoji = (hash) => hash.replace(/^#-(?=[a-z])/, "#");
 
-/** The address of a relative link in a document of a release: a page of the website, else the file on GitHub. */
+/** The address of a link in a document of a release: a page of the website, else the file on GitHub. A link
+ * to the main branch of a base leads to the same document of the release that the website shows. */
 function address(release, file, link) {
   if (link.startsWith("#")) return withoutEmoji(link);
+  const main = link.match(/^https:\/\/github\.com\/openconventions\/([^/]+)\/(?:blob|tree)\/main\/([^#]+)(#.*)?$/);
+  if (main && RELEASES.includes(main[1])) {
+    const page = pages.get(`${main[1]}/${main[2]}`);
+    return page ? page + withoutEmoji(main[3] ?? "") : link;
+  }
   if (/^([a-z]+:|\/)/i.test(link)) return link;
   const [target, anchor] = link.split("#");
   let inside = path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
@@ -108,13 +116,25 @@ const withLinks = (release, file) => (text) =>
     )
     .replace(/^(\[[^\]]+\]:\s+)(\S+)/gm, (_, label, link) => label + address(release, file, link));
 
-const plain = (text) => text.replace(/[`*]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
+const plain = (text) =>
+  text
+    .replace(/\[([^\]]+)\](?:\([^)]*\)|\[[^\]]*\])/g, "$1")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/[`*]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
-/** The first sentence of the first paragraph, for search engines. */
-function description(body) {
-  const paragraph = body.split(/\n\s*\n/).find((block) => /^[A-Z]/.test(block.trim())) ?? "";
-  const text = plain(paragraph.replace(/\]\[[^\]]*\]/g, "]").replace(/\[([^\]]+)\]/g, "$1").replace(/\s+/g, " "));
-  return text.match(/^.*?[.:](?=\s|$)/)?.[0].replace(/:$/, ".") ?? text;
+/** The first sentences of the first paragraph, for search engines: as many as 160 characters hold. A
+ * paragraph that only introduces a list says nothing without it, so then the title has to do. */
+function description(title, body) {
+  const paragraph = body.split(/\n\s*\n/).find((block) => /^[A-Z`[*]/.test(block.trim())) ?? "";
+  const sentences = plain(paragraph).match(/.+?[.!?](?=\s+[A-Z`]|$)/g) ?? [];
+  let text = sentences[0]?.trim() ?? "";
+  for (const next of sentences.slice(1)) {
+    if (`${text} ${next.trim()}`.length > 160) break;
+    text += ` ${next.trim()}`;
+  }
+  return text || `${title}: a page of the documentation of Open Conventions.`;
 }
 
 async function page(slug, fields, body) {
@@ -126,21 +146,32 @@ async function page(slug, fields, body) {
 
 async function documents() {
   for (const release of RELEASES) {
+    for (const folder of ["spec", "docs"].filter((name) => existsSync(path.join(external, release, name)))) {
+      for (const name of (await readdir(path.join(external, release, folder))).filter((name) => name.endsWith(".md"))) {
+        const file = `${release}/${folder}/${name}`;
+        if (!pages.has(file) && !LEFT_OUT.has(file)) throw new Error(`${file} is new: add it to SOURCES or to LEFT_OUT`);
+      }
+    }
+  }
+  for (const release of RELEASES) {
     for (const [file, slug, label] of SOURCES[release]) {
       const text = (await read(release, file)).replace(/<!--[\s\S]*?-->\n?/g, "");
-      const [, title, body] = text.match(/^# (.+)\n([\s\S]*)$/);
+      const [, heading, body] = text.match(/^# (.+)\n([\s\S]*)$/);
+      const title = plain(heading).replace(EMOJI, "");
+      const tag = `v${versions[release]}`;
+      const shown = `\n\nThis page describes the release [${tag}](https://github.com/openconventions/${release}/releases/tag/${tag}).\n`;
       await page(
         slug,
         {
-          title: plain(title).replace(EMOJI, ""),
-          description: description(body),
+          title,
+          description: description(title, body),
           editUrl: `https://github.com/openconventions/${release}/blob/main/${file}`,
           sidebar: { label },
         },
         // The signposts of the repositories; the website has its own navigation.
         outsideFences(body, (text) =>
           withLinks(release, file)(text).replace(/^(#{2,} )(.+)$/gm, (_, level, heading) => level + heading.replace(EMOJI, "")),
-        ),
+        ) + (/^(spec\/README|docs\/quick-start)\.md$/.test(file) ? shown : ""),
       );
     }
   }
@@ -213,14 +244,19 @@ async function rules() {
     const own = area.families.flatMap((family) =>
       found.filter((rule) => rule.family === family).sort((a, b) => number(a) - number(b)),
     );
-    const blocks = [area.when?.en ? `Read these rules before you ${area.when.en}.` : ""];
+    const packs = [...new Set(own.map((rule) => rule.pack))].map(
+      (name) => `- \`${name}\`: ${catalogue.packs[name].description}`,
+    );
+    const blocks = [
+      area.when?.en ? `Read these rules before you ${area.when.en}.` : "",
+      `These rules are in the ${packs.length > 1 ? "packs" : "pack"}:\n\n${packs.join("\n")}`,
+    ];
     for (const rule of own) {
       const scope = [
         rule.applies_to?.kind?.includes("all") === false ? `repositories with ${rule.applies_to.kind.join(", ")}` : "",
         rule.applies_to?.visibility?.includes("all") === false ? `${rule.applies_to.visibility.join(", ")} repositories` : "",
       ].filter(Boolean);
       blocks.push(
-        `<a id="${rule.id.toLowerCase()}"></a>`,
         `## ${rule.id} ${rule.title}`,
         `<p class="rule-facts"><strong>${rule.level}</strong> in the pack <code>${rule.pack}</code>` +
           `${scope.length ? `, for ${scope.join(", ")}` : ""}</p>`,
@@ -233,7 +269,7 @@ async function rules() {
       `rules/${area.key}`,
       {
         title: area.title.en,
-        description: `The rules of the catalogue about ${area.title.en.toLowerCase()}, with reasons and examples.`,
+        description: `${area.title.en}: rules of the catalogue of Open Conventions, with reasons and examples.`,
         editUrl: `https://github.com/openconventions/handbook-base/tree/main/catalog/rules`,
         tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
       },
@@ -263,7 +299,11 @@ async function rules() {
   return { found, areas: used };
 }
 
+/** Every schema at the address of its $id. An address that was published once stays: the build stops when a
+ * release no longer holds a schema of schema-addresses.txt, or holds one that is not in it. */
 async function schemas() {
+  const listed = (await readFile(path.join(root, "scripts/schema-addresses.txt"), "utf8")).split("\n").filter(Boolean);
+  const written = [];
   for (const release of RELEASES) {
     const folder = path.join(external, release, "schemas");
     for (const version of (await readdir(folder)).filter((name) => /^v\d+$/.test(name))) {
@@ -272,9 +312,14 @@ async function schemas() {
         const target = path.join(publicFolder, id.pathname);
         await mkdir(path.dirname(target), { recursive: true });
         await cp(path.join(folder, version, file), target);
+        written.push(id.pathname);
       }
     }
   }
+  const missing = listed.filter((address) => !written.includes(address));
+  if (missing.length) throw new Error(`published schemas are gone: ${missing.join(", ")}; keep a copy of them`);
+  const added = written.filter((address) => !listed.includes(address));
+  if (added.length) throw new Error(`new schemas: add ${added.join(", ")} to scripts/schema-addresses.txt`);
 }
 
 /** The rules of the start page as people and agents read them. */

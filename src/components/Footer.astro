@@ -1,0 +1,56 @@
+---
+// Starlight's footer with the licence of the texts and, on the start page, what its header hides on a phone.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+
+const start = Astro.url.pathname === "/";
+---
+
+<Default><slot /></Default>
+<footer class="site not-content">
+  <p>
+    <a href="/rules/">Rules</a>
+    <a href="/handbook/quick-start/">Quick start</a>
+    <a href="https://github.com/openconventions">GitHub</a>
+  </p>
+  <p>
+    Texts: <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, Open Conventions contributors
+  </p>
+  {start && <div class="theme"><ThemeSelect /></div>}
+</footer>
+
+<style>
+  .site {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 2.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--sl-text-sm);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+  }
+
+  p + p {
+    display: block;
+  }
+
+  a {
+    color: var(--ink);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 50rem) {
+    .theme {
+      display: none;
+    }
+  }
+</style>

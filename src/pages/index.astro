@@ -77,9 +77,12 @@ const parts = [
         <li>Every repository copies that release. An audit shows where each one stands.</li>
       </ol>
       <p>
-        Everything is plain text, works offline and is free to use: the texts under CC BY 4.0, the code under Apache 2.0
-        and the files for your repositories under CC0. Only our logo is reserved. The formats can still change before
-        version 1.0.
+        Everything is plain text, works offline and is free to use: the texts under{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, the code under{" "}
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> and the files for your repositories under{" "}
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Only our{" "}
+        <a href="https://github.com/openconventions/brand/blob/main/RIGHTS.md">logo</a> is reserved. The formats can
+        still change before version 1.0.
       </p>
       <p>
         Most of it was written by AI agents, based on the handbooks and decisions of people, who answer for what is
@@ -161,6 +164,11 @@ const parts = [
   .steps p {
     max-width: 40rem;
     margin: 2rem 0 0;
+  }
+
+  .steps a {
+    color: var(--ink);
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 40rem) {
